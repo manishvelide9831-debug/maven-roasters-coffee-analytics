@@ -15,3 +15,9 @@ Day 3 — Analysis 2 (10 Dec 2026): built four charts - peak hour by store, all 
 
 
 Day 3 — Analysis 3 (10 Dec 2026): compared the three stores and tracked average order value by month. The stores make almost the same revenue, but Lower Manhattan does it with the fewest visits — its average order is highest at $4.81 because customers buy more items per visit (1.50 vs 1.40), not because prices are higher. Average order value barely moved all six months ($4.65–$4.72) while revenue doubled, so the growth came from more visits, not bigger baskets.
+
+## How to replicate
+
+Step-by-step docs for every part, including what went wrong and how it was fixed: [docs/](docs/README.md)
+
+Day 4 — Power BI Dashboard 1 and forecasting (11 Dec 2026): built the first Power BI dashboard from the Day 3 workbook — KPI cards (revenue $698,812.33, transactions 149,116, average order value $4.69), monthly and weekday revenue charts, and a daily revenue line with a July forecast. Then I backtested forecasting in Excel: pretending June had not happened, I predicted it from January to May three ways. May average predicted $151,672 (error -8.90%), a linear trend predicted $159,526 (error -4.18%), and trend plus weekday adjustment predicted $159,469 (error -4.21%, daily MAPE 8.08%) against June actual $166,486. Weekday adjustment adds almost nothing because demand is steady all week. All methods under-predicted as growth accelerated, so the July forecast of about $188,243 is presented as roughly $188k ±5%, not a single exact number.
