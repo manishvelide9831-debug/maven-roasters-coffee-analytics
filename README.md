@@ -22,4 +22,10 @@ Step-by-step docs for every part, including what went wrong and how it was fixed
 
 Day 4 — Power BI Dashboard 1 and forecasting (11 Dec 2026): built the first Power BI dashboard from the Day 3 workbook — KPI cards (revenue $698,812.33, transactions 149,116, average order value $4.69), monthly and weekday revenue charts, and a daily revenue line with a July forecast. Then I backtested forecasting in Excel: pretending June had not happened, I predicted it from January to May three ways. May average predicted $151,672 (error -8.90%), a linear trend predicted $159,526 (error -4.18%), and trend plus weekday adjustment predicted $159,469 (error -4.21%, daily MAPE 8.08%) against June actual $166,486. Weekday adjustment adds almost nothing because demand is steady all week. All methods under-predicted as growth accelerated, so the July forecast of about $188,243 is presented as roughly $188k ±5%, not a single exact number.
 
+![Power BI Dashboard 1 showing revenue by month, store and weekday](images/Screenshot%202026-12-12%20215848.png)
+
 Day 5, 12 Dec 2026. I built the June 2023 forecast vs actual chart on a new sheet named Forecast chart, linking June rows from the Forecast sheet. All three methods under predicted June by 4 to 9 percent because growth accelerated beyond the January to May trend. I also built Dashboard 2 in Power BI with revenue by hour and store and revenue by product category. Peak hour is 10am at every store and coffee plus tea make 66.7 percent of revenue.
+
+![Power BI Dashboard 2 showing revenue by hour and store and revenue by product category](images/Screenshot%202026-12-12%20215921.png)
+
+![June 2023 forecast vs actual line chart](images/Screenshot%202026-12-12%20215658.png)
