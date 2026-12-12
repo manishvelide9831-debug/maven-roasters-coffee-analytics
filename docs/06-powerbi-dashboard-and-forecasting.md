@@ -99,3 +99,13 @@ seasonality) lands in the same area, about $5.5K–$6K/day.
 - July forecast first 189430.4 vs check 188243: weekday adjustment used
   residuals from the Jan–May trend while July trend was retrained on Jan–Jun
   (mixed models). Fixed with Full trend/Full residual columns: 188242.5.
+
+## Forecast vs actual chart (Day 5, 12 Dec 2026)
+
+I built this on a new sheet named Forecast chart so the Forecast sheet stays clean. Headings in A1 to D1: Date, Actual, Method B trend, Method C trend. Row 2 formulas: A2 =Forecast!A153, B2 =Forecast!B153, C2 =Forecast!E153, D2 =Forecast!I153. Expected 01/06/2023, 5227, 5030.39, 5025.66. I selected A2 to D31 and used Ctrl+D to fill down thirty rows. Expected last row 30/06/2023, 5481.32, 5604.68, 5563.85. Then I selected A1 to D31, Insert, Line Chart, plain Line, title June 2023 forecast vs actual (backtest), vertical axis starting at 0. My first formulas pointed at columns C and D and gave day number 152 and Thursday. I found the mistake from those values, corrected the formulas, and the results came out right. The x axis labelled every second day, I widened the chart and all 30 dates showed.
+
+Learning: all three methods under predicted June by 4 to 9 percent because growth accelerated beyond the January to May trend. Weekday adjustment barely changed the result, minus 4.21 percent against minus 4.18 percent for trend alone, so weekday pattern is weak in this data. Daily actuals are noisy, with a sharp dip on 28 and 29 June, which a trend model cannot predict. A forecast should be presented as a range, not a single number, which is why July is shown as about 188k plus or minus 5 percent.
+
+## Dashboard 2 (Day 5, 12 Dec 2026)
+
+I added a new page named Dashboard 2 and fixed the Dashboard 1 title spacing. Peak hour chart: clustered column, Hour on X-axis, Sum of Revenue on Y-axis, store_location in Legend, title Revenue by hour and store. Peak is 10am at every store, Astoria has no sales at 6 and 20. Category chart: clustered bar, product_category on Y-axis, Sum of Revenue on X-axis, title Revenue by product category. Coffee 269952.45, Tea 196405.95, coffee plus tea 66.7 percent of revenue.
