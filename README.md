@@ -1,8 +1,20 @@
-# maven-roasters-coffee-analytics
-Coffee shop sales analysis for Maven Roasters, Jan to Jun 2023. Excel and Power BI portfolio project.
-Status: Work in progress, Phase 1 of 3, finishing 31 December 2026. Updated as I go.
-About this project
-For this project I used the Maven Roasters coffee shop sales dataset, which covers 1 January to 30 June 2023 and has 149,116 transactions across 11 columns. I set up Power BI Desktop, Git and GitHub, then explored the data in Excel. I added a Revenue column (quantity × unit price) and a Month column, after finding and fixing a date problem where Excel had read the dates month-first. Then I built my first pivot table showing revenue by month: January $81,677.74, February $76,145.19, March $98,834.68, April $118,941.08, May $156,727.76 and June $166,485.88, for a total of $698,812.33. Next I cleaned the data and checked it: 0 duplicate transaction IDs, 0 blank cells, and all ranges matched. Then I analysed it in three parts: the monthly revenue trend and revenue by weekday, the peak hour by store with the best and worst products and the category mix, and the store comparison with average order value by month. The current workbook is Coffee Shop Sales - Day 3.xlsx.
+# Maven Roasters Coffee Analytics
+
+Coffee shop sales analysis and data pipeline for Maven Roasters, Jan to Jun 2023. Excel, Power BI, Python and DuckDB portfolio project.
+
+Status: Work in progress, Phase 2 of 3, finishing 31 December 2026. Updated as I go.
+
+## About this project
+
+I built this project to show the full journey from raw coffee shop sales data to business decisions, then to a production style data pipeline. The dataset is fictional Maven Roasters sales from January to June 2023, three New York stores, 149116 transactions, 80 products and revenue 698812.33. I state the scale honestly. The data is small, so every technique here is justified by the failure it prevents, not by volume.
+
+Phase 1 is analytics in Excel and Power BI, Days 1 to 5. I cleaned and checked the data, found the day first date trap, built PivotTable analysis for month, weekday, peak hour, products, categories and stores, built two Power BI dashboards, and backtested forecasting methods for June 2023. Key findings: revenue grew from 81677.74 in January to 166485.88 in June, growth came from more visits not bigger baskets, peak hour is 10am at every store, coffee plus tea make 66.7 percent of revenue, Hell's Kitchen leads revenue, Lower Manhattan has fewest visits but highest average order value at 4.81.
+
+Phase 2 is data engineering in Python and DuckDB, started Day 6. I designed the main data with duplicates and blanks to make it realistic, like real till data, 149361 rows with 137 duplicate transaction_id rows and 108 blank cells. My pipeline cleans, quarantines bad rows, loads DuckDB, builds a Kimball star schema with fact_sales, dim_store, dim_product and dim_date, loads a backfill plus five daily packets incrementally, writes run logs, moves loaded files to done, and proves idempotency by loading 0 new rows on rerun. Final reconciliation returns exactly to 149116 rows and 698812.33 revenue.
+
+Phase 3 is governance, planned next: data catalogue, lineage, access control, privacy and GDPR judgement, retention and data quality ownership. Azure and Microsoft Fabric rebuild follows the local pipeline, medallion layers, dbt style models with tests, GitHub Actions CI and AI assistance behind human decision gates, with a decision log showing suggestions accepted, changed or rejected and my reasoning.
+
+Everything is documented step by step in docs so anyone can replicate the project from scratch, with expected results, gotchas and what went wrong. Code explanation and logic live in code-logs. Workbooks, scripts and screenshots show progression day by day. Target finish for all three phases is 31 Dec 2026.
 
 
 Day 2 — Cleaning (9 Dec 2026): checked 149,116 transaction_ids — 0 duplicates; checked all 11 columns — 0 blank cells; checked ranges — quantity 1–8, unit price $0.80–$45.00, times 06:00–20:59. Dates were day-first (DD-MM-YYYY) and had been read month-first by Excel, so I repaired them in a Fixed Date column before rebuilding Month. Saved the clean workbook as a new file and kept the original CSV untouched.
