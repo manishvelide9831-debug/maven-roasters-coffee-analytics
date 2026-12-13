@@ -29,3 +29,25 @@ Day 5, 12 Dec 2026. I built the June 2023 forecast vs actual chart on a new shee
 ![Power BI Dashboard 2 showing revenue by hour and store and revenue by product category](images/Screenshot%202026-12-12%20215921.png)
 
 ![June 2023 forecast vs actual line chart](images/Screenshot%202026-12-12%20215658.png)
+
+## Day 6, Python pipeline, DuckDB and star schema, 13 Dec 2026
+
+Phase 2 started. I designed the main data with duplicates and blanks to make it realistic, like real till data. Solid data contains 149361 rows, 137 duplicate transaction_id rows and 108 blank cells. My Python cleaning found and removed them, returning to 149116 clean rows and revenue 698812.33, matching Phase 1 exactly.
+
+I loaded the clean data into DuckDB, built a Kimball star schema with fact_sales, dim_store, dim_product and dim_date, split the data into a backfill file and five daily packets for 26 to 30 Jun 2023, then ran an incremental production pipeline. Bad rows go to quarantine, every run writes logs/pipeline.log, loaded files move to done, and rerunning the same packet loads 0 new rows. Final pipeline total 149116 rows, revenue 698812.33.
+
+Scripts: explore.py, load_to_duckdb.py, create_star_schema.py, split_daily_files.py, load_sales.py
+
+Step by step replication: docs/day6-python-pipeline.md
+
+Full code explanation and logic: code-logs/code-log-day6.md
+
+![Day 6 cleaning output](images/day6-cleaning-output.png)
+
+![Day 6 DuckDB load](images/day6-duckdb-load.png)
+
+![Day 6 star schema](images/day6-star-schema.png)
+
+![Day 6 pipeline complete](images/day6-pipeline-complete(1).png)
+
+![Day 6 idempotency and logs](images/day6-idempotency-and-logs.png)
