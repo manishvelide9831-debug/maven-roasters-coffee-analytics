@@ -63,3 +63,14 @@ Full code explanation and logic: code-logs/code-log-day6.md
 ![Day 6 pipeline complete](images/day6-pipeline-complete(1).png)
 
 ![Day 6 idempotency and logs](images/day6-idempotency-and-logs.png)
+
+## Day 7, medallion layers, tests, scheduling and Power BI gold model, 15 Dec 2026
+
+I built bronze, silver and gold schemas in DuckDB. Bronze holds 149361 raw rows, silver and gold fact_sales hold 149116 clean rows, and revenue reconciles to 698812.33. Nine automated tests passed for row counts, revenue, uniqueness, blank keys and fact to dimension relationships. A daily runner builds the medallion layers and runs the tests, scheduled in Windows Task Scheduler for 06:00 every day and proved with a manual scheduled run. I exported the gold tables to CSV and built a Power BI Gold Model page showing 698.81K revenue, 149.116K transactions, store revenue, product category revenue and monthly revenue.
+
+Scripts: create_medallion.py, test_medallion.py, run_daily_pipeline.py, export_gold.py. Full steps: [docs/day7-medallion-tests-scheduling-powerbi.md](docs/day7-medallion-tests-scheduling-powerbi.md). Code log: [code-logs/code-log-day7.md](code-logs/code-log-day7.md).
+
+![Day 7 medallion output](images/day7-medallion-output.png)
+![Day 7 tests passed](images/day7-tests-passed.png)
+![Day 7 scheduled run log](images/day7-scheduled-run-log.png)
+![Day 7 Power BI Gold Model](images/day7-gold-model-powerbi.png)
