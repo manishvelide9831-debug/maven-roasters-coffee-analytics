@@ -1,0 +1,7 @@
+maven_roasters.duckdb
+logs/
+done/
+quarantine/
+__pycache__/
+*.pyc
+~$*.xlsx
