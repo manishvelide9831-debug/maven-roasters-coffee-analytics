@@ -1,5 +1,7 @@
 # Maven Roasters Coffee Analytics
 
+[![CI](https://github.com/manishvelide9831-debug/maven-roasters-coffee-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/manishvelide9831-debug/maven-roasters-coffee-analytics/actions/workflows/ci.yml)
+
 Coffee shop sales analysis and data pipeline for Maven Roasters, Jan to Jun 2023. Excel, Power BI, Python and DuckDB portfolio project.
 
 Status: Work in progress, Phase 2 of 3, finishing 31 December 2026. Updated as I go.
