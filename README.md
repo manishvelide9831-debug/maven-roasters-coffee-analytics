@@ -74,3 +74,7 @@ Scripts: create_medallion.py, test_medallion.py, run_daily_pipeline.py, export_g
 ![Day 7 tests passed](images/day7-tests-passed.png)
 ![Day 7 scheduled run log](images/day7-scheduled-run-log.png)
 ![Day 7 Power BI Gold Model](images/day7-gold-model-powerbi.png)
+
+## Day 8, GitHub Actions CI, 17 Dec 2026
+
+I added GitHub Actions CI so the medallion pipeline logic is checked automatically on every push and pull request. Because the full solid data and DuckDB file are not stored in GitHub, CI uses an 8 row fixture with 1 duplicate, 1 blank unit_price and 1 blank transaction_qty. Expected results are bronze 8, silver 5, gold 5 and revenue 31.5. The workflow installs dependencies, copies the fixture into landing, builds bronze, silver and gold, then runs 9 tests for row counts, revenue, duplicates, blank keys and orphan dimension rows. GitHub Actions passed in 36 seconds. Full steps: docs/day8-github-actions-ci.md. Code log: code-logs/code-log-day8.md.
