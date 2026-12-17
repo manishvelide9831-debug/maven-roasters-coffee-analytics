@@ -1,0 +1,9 @@
+transaction_id,transaction_date,transaction_time,transaction_qty,store_id,store_location,product_id,unit_price,product_category,product_type,product_detail
+1,01-01-2023,07:06:11,2,5,Lower Manhattan,32,3,Coffee,Gourmet brewed coffee,Ethiopia Rg
+2,01-01-2023,07:08:56,1,5,Lower Manhattan,57,4,Tea,Brewed Chai tea,Spicy Eye Opener Chai Lg
+3,02-01-2023,08:10:00,3,3,Astoria,32,2.5,Coffee,Gourmet brewed coffee,Ethiopia Rg
+4,02-01-2023,09:15:00,1,8,Hells Kitchen,10,5,Coffee,Barista Espresso,Latte
+5,03-01-2023,10:00:00,2,3,Astoria,11,4.5,Tea,Brewed Chai tea,Spicy Eye Opener Chai Rg
+5,03-01-2023,10:00:00,2,3,Astoria,11,4.5,Tea,Brewed Chai tea,Spicy Eye Opener Chai Rg
+6,03-01-2023,11:00:00,1,5,Lower Manhattan,32,,Coffee,Gourmet brewed coffee,Ethiopia Rg
+7,03-01-2023,12:00:00,,8,Hells Kitchen,10,5,Coffee,Barista Espresso,Latte
