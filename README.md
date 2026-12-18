@@ -82,3 +82,9 @@ Scripts: create_medallion.py, test_medallion.py, run_daily_pipeline.py, export_g
 I added GitHub Actions CI so the medallion pipeline logic is checked automatically on every push and pull request. Because the full solid data and DuckDB file are not stored in GitHub, CI uses an 8 row fixture with 1 duplicate, 1 blank unit_price and 1 blank transaction_qty. Expected results are bronze 8, silver 5, gold 5 and revenue 31.5. The workflow installs dependencies, copies the fixture into landing, builds bronze, silver and gold, then runs 9 tests for row counts, revenue, duplicates, blank keys and orphan dimension rows. GitHub Actions passed in 36 seconds. Full steps: docs/day8-github-actions-ci.md. Code log: code-logs/code-log-day8.md.
 
 ![Day 8 GitHub Actions CI passing](images/day8-ci-passing-badge.png)
+
+## Day 9, Solid Data Generation, 18 Dec 2026
+
+I added generate_solid_data.py so anyone can recreate the solid data from the clean CSV. With a fixed seed it adds 137 exact duplicate rows, 63 blank unit_price rows, 28 blank transaction_qty rows and 17 blank store_location rows, giving 149361 solid rows from 149116 clean rows. I ran the generated file through the medallion pipeline and cleaning returned 149116 rows and 698812.33 revenue, with all 9 medallion tests passing.
+
+![Day 9 solid data generation](images/day9-solid-data-generation.png)
