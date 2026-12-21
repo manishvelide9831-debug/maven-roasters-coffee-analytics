@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: fact_sales
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: revenue
+        tests: [not_null]
