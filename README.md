@@ -88,3 +88,13 @@ I added GitHub Actions CI so the medallion pipeline logic is checked automatical
 I added generate_solid_data.py so anyone can recreate the solid data from the clean CSV. With a fixed seed it adds 137 exact duplicate rows, 63 blank unit_price rows, 28 blank transaction_qty rows and 17 blank store_location rows, giving 149361 solid rows from 149116 clean rows. I ran the generated file through the medallion pipeline and cleaning returned 149116 rows and 698812.33 revenue, with all 9 medallion tests passing.
 
 ![Day 9 solid data generation](images/day9-solid-data-generation.png)
+
+## Day 10: dbt-style models and forecast human gate
+
+I organised the SQL into dbt-style staging and marts: `models/staging/stg_sales.sql` cleans naming and revenue, then `models/marts/` holds `fact_sales` with `dim_store`, `dim_product` and `dim_date`, and `models/schema.yml` describes unique and not-null tests. Honest label: this is dbt-style modelling, not production dbt — I will only claim a production dbt setup once a `dbt run` is verified.
+
+For forecasting, `ai_forecast_gate.py` fits a simple linear trend to daily revenue from `fact_sales`. The slope is 20.84 per day, giving a July forecast of 188,171 with a range of 178,762 to 197,580, and a human approves the forecast before it is used. Limitation: this simple trend excludes weekday seasonality, so the slope and range are a guide, not a promise.
+
+Docs: [dbt-style models](docs/day10-dbt-style-models.md) · [forecast human gate](docs/day10-ai-forecast-human-gate.md) · [code log](code-logs/code-log-day10.md)
+
+![Day 10 dbt-style models and forecast human gate](images/day10-dbt-forecast-human-gate.png)
