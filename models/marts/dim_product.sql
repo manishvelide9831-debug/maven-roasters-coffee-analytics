@@ -1,0 +1,1 @@
+distinct product_id, product_category, product_type, product_detail from silver_sales

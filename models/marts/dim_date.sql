@@ -1,0 +1,1 @@
+distinct transaction_date as date, year(transaction_date) as year, month(transaction_date) as month from silver_sales

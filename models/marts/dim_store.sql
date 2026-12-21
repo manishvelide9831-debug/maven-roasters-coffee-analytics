@@ -1,0 +1,1 @@
+distinct store_id, store_location from silver_sales
