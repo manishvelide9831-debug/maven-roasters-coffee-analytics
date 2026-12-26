@@ -98,3 +98,7 @@ For forecasting, `ai_forecast_gate.py` fits a simple linear trend to daily reven
 Docs: [dbt-style models](docs/day10-dbt-style-models.md) · [forecast human gate](docs/day10-ai-forecast-human-gate.md) · [code log](code-logs/code-log-day10.md)
 
 ![Day 10 dbt-style models and forecast human gate](images/day10-dbt-forecast-human-gate.png)
+
+## Day 11 Microsoft Fabric rebuild
+
+I rebuilt the pipeline in Microsoft Fabric Lakehouse with a Data Factory pipeline and PySpark notebook. Bronze 149361 rows, silver 149116 rows, revenue 698812.33, gold dim_store 3, dim_product 80, dim_date 181, fact_sales 149116. Duplicate, blank key and orphan checks returned 0. Full detail in docs/day11-fabric-rebuild.md.
